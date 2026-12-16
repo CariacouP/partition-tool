@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "partition-tool"
+version = "0.1.0"
+description = "Headless bidirectional Not Angka <-> Western sheet music MCP server for Hermes Agent"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.6.0",
+    "pypdfium2>=4.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+partition-tool-mcp = "partition_tool.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/partition_tool"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/partition_tool/assets/notangka_lib.ily" = "partition_tool/assets/notangka_lib.ily"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,9 @@
+# Add under `mcp_servers:` in ~/.hermes/config.yaml (or ~/.hermes/profiles/<profile>/config.yaml)
+mcp_servers:
+  partition-tool:
+    command: /path/to/partition-tool/.venv/bin/partition-tool-mcp
+    args: []
+    env:
+      OMR_SCANNER_DIR: /path/to/musescore-pdf-scanner
+      PARTITION_TOOL_OUTPUT_DIR: /path/to/.cache/partition-tool/outputs
+    timeout: 300
